@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Liberação de ASO e Elaboração de Relatórios Médicos v3.0</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f8f9fa; }
+        .container { max-width: 1000px; margin: 20px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1, h2, h3 { color: #004a99; font-weight: 600; }
+        h1 { text-align: center; border-bottom: 3px solid #0056b3; padding-bottom: 15px; margin-bottom: 20px; }
+        .subtitle { text-align: center; color: #6c757d; font-size: 1.1em; margin-top: -10px; margin-bottom: 30px; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .exam-list a { display: block; background-color: #007bff; color: #fff; padding: 15px 20px; margin: 10px 0; text-align: center; text-decoration: none; border-radius: 8px; font-size: 1.1em; font-weight: 500; transition: all 0.3s; }
+        .exam-list a:hover { background-color: #0056b3; transform: translateY(-2px); }
+        .criteria-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .criteria-table th, .criteria-table td { border: 1px solid #dee2e6; padding: 12px; text-align: left; vertical-align: top; }
+        .criteria-table th { background-color: #004a99; color: #fff; font-weight: 600; }
+        .alert-box { padding: 15px; margin: 20px 0; border-radius: 4px; border-left: 4px solid; }
+        .alert-box.danger { background-color: #f8d7da; border-left-color: #dc3545; }
+        .alert-box.info { background-color: #d1ecf1; border-left-color: #17a2b8; }
+        .value-highlight { background-color: #fff3cd; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
+        .inapto { background-color: #f8d7da; color: #721c24; padding: 3px 8px; border-radius: 3px; font-weight: 700; }
+        .apto { background-color: #d4edda; color: #155724; padding: 3px 8px; border-radius: 3px; font-weight: 700; }
+        .nav-button { display: inline-block; background: #6c757d; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin-top: 20px; font-weight: 500; }
+        .nav-button:hover { background: #5a6268; }
+        .footer { text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #dee2e6; font-size: 0.9em; color: #6c757d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="page-home" class="page active">
+            <h1>Guia de Liberação de ASO e Elaboração de Relatórios Médicos</h1>
+            <p class="subtitle">Desenvolvido por Dr. André Rodrigues - CRM 5201261541 RJ | Versão 3.0 - Atualizado em 20/11/2025</p>
+            <div class="alert-box info">
+                <strong>📋 Objetivo:</strong> Este guia fornece critérios objetivos e valores numéricos específicos para decisão de APTIDÃO ou INAPTIDÃO e elaboração de relatórios médicos ocupacionais.
+            </div>
+            <h2>Selecione o Tipo de Avaliação:</h2>
+            <div class="exam-list">
+                <a href="#" onclick="showPage('page-menu-exames')" style="background-color: #28a745;">🧪 CHECAR ALTERAÇÕES EM EXAMES</a>
+                <a href="#" onclick="showPage('page-retorno-trabalho')" style="background-color: #17a2b8;">📄 CHECAR FICHA CLÍNICA / RETORNO AO TRABALHO</a>
+            </div>
+        </div>
+
+        <!-- MENU DE EXAMES -->
+        <div id="page-menu-exames" class="page">
+            <h1>Checar Alterações em Exames</h1>
+            <h2>Selecione o Tipo de Alteração:</h2>
+            <div class="exam-list">
+                <a href="#" onclick="showPage('page-anamnese')">🧠 Anamnese Clínica e Teste de Romberg</a>
+                <a href="#" onclick="showPage('page-acuidade')">👁️ Acuidade Visual</a>
+                <a href="#" onclick="showPage('page-eeg')">🧠 Eletroencefalograma (EEG)</a>
+                <a href="#" onclick="showPage('page-espirometria')">🫁 Espirometria</a>
+                <a href="#" onclick="showPage('page-glicemia')">🩸 Glicemia</a>
+                <a href="#" onclick="showPage('page-audiometria')">👂 Audiometria</a>
+                <a href="#" onclick="showPage('page-pressao')">💓 Pressão Arterial</a>
+                <a href="#" onclick="showPage('page-ecg')">📈 Eletrocardiograma (ECG)</a>
+                <a href="#" onclick="showPage('page-raiox')">🩻 Raio-X de Tórax</a>
+                <a href="#" onclick="showPage('page-hemograma')">🧬 Hemograma (Anemia e Reticulócitos)</a>
+                <a href="#" onclick="showPage('page-fezes')">💩 Exames de Fezes (EPF e Coprocultura)</a>
+                <a href="#" onclick="showPage('page-referencia')">📊 Tabela de Referência Rápida</a>
+                <a href="#" onclick="showPage('page-glossario')">📖 Glossário de Termos Médicos</a>
+            </div>
+            <a href="#" class="nav-button" onclick="showPage('page-home')">← Voltar ao Menu Principal</a>
+        </div>
+
+        <!-- RETORNO AO TRABALHO / INSS - PÁGINA DE SELEÇÃO -->
+        <div id="page-retorno-trabalho" class="page">
+            <h1>📄 Ficha Clínica / Retorno ao Trabalho</h1>
+            
+            <div class="alert-box info">
+                <strong>📋 Importante:</strong> Antes de avaliar a ficha clínica, verifique se o colaborador possui o documento de indeferimento do INSS.
+            </div>
+
+            <h2>O colaborador possui indeferimento do INSS?</h2>
+            
+            <div class="exam-list">
+                <a href="#" onclick="showPage('page-retorno-com-indeferimento')" style="background-color: #28a745;">✅ SIM - Possui indeferimento do INSS</a>
+                <a href="#" onclick="showPage('page-retorno-sem-indeferimento')" style="background-color: #dc3545;">❌ NÃO - Não possui indeferimento do INSS</a>
+            </div>
+            
+            <a href="#" class="nav-button" onclick="showPage('page-home')">← Voltar ao Menu Principal</a>
+        </div>
+
+        <!-- RETORNO AO TRABALHO - SEM INDEFERIMENTO -->
+        <div id="page-retorno-sem-indeferimento" class="page">
+            <h1>❌ Colaborador SEM Indeferimento do INSS</h1>
+            
+            <div class="alert-box danger">
+                <strong>⚠️ ATENÇÃO - NÃO ATENDER O COLABORADOR!</strong>
+            </div>
+
+            <h2>Orientação Importante</h2>
+            
+            <p style="font-size: 1.1em; line-height: 1.8; padding: 20px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 5px;">
+                <strong>O colaborador que não possui o documento de indeferimento do INSS NÃO deve ser atendido nos casos de retorno ao trabalho.</strong><br><br>
+                
+                <strong>Ele só pode ser atendido quando apresentar o documento de indeferimento do INSS.</strong><br><br>
+                
+                <strong>Ação:</strong> Orientar o colaborador a retornar somente quando estiver com o documento de indeferimento do INSS em mãos.
+            </p>
+            
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="showPage('page-home')" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- RETORNO AO TRABALHO - COM INDEFERIMENTO -->
+        <div id="page-retorno-com-indeferimento" class="page">
+            <h1>✅ Ficha Clínica / Retorno ao Trabalho (INSS)</h1>
+            
+            <div class="alert-box info">
+                <strong>📋 Contexto:</strong> Paciente se afastou do INSS e teve <strong>INDEFERIMENTO</strong> (perícia do INSS constatou APTO).
+            </div>
+
+            <h2>Fluxo de Decisão para Retorno ao Trabalho</h2>
+
+            <h3 style="color: #155724; background-color: #d4edda; padding: 12px; border-radius: 5px; margin-top: 25px;">📋 Seção 1: Ficha Clínica APTO</h3>
+            
+            <table class="criteria-table">
+                <tr>
+                    <th style="width: 50%;">Documentação Apresentada</th>
+                    <th style="width: 50%;">Decisão</th>
+                </tr>
+                
+                <!-- SITUAÇÃO 1: APTO + documentos completos -->
+                <tr>
+                    <td>
+                        ✅ Trouxe <strong>LAUDO DE LIBERAÇÃO</strong> do médico atestando capacidade laborativa e retorno ao trabalho
+                    </td>
+                    <td><span class="apto">APTO</span><br>Liberar ASO normalmente</td>
+                </tr>
+
+                <!-- SITUAÇÃO 2: APTO + NÃO trouxe laudo médico -->
+                <tr>
+                    <td>
+                        ❌ <strong>NÃO trouxe</strong> o LAUDO DE LIBERAÇÃO do médico
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span> com orientação<br>
+                        <strong>Ação:</strong> Orientar retorno com o laudo médico pendente
+                    </td>
+                </tr>
+            </table>
+
+            <h3 style="color: #721c24; background-color: #f8d7da; padding: 12px; border-radius: 5px; margin-top: 30px;">⚠️ Seção 2: Ficha Clínica INAPTO ou INCONCLUSIVO</h3>
+            
+            <table class="criteria-table">
+                <tr>
+                    <th style="width: 40%;">Situação Específica</th>
+                    <th style="width: 30%;">Documentação/Observação</th>
+                    <th style="width: 30%;">Decisão</th>
+                </tr>
+
+                <!-- SITUAÇÃO 3: INAPTO/INCONCLUSIVO + novo atestado -->
+                <tr>
+                    <td>
+                        <strong>Ficha Clínica: INAPTO ou INCONCLUSIVO</strong><br>
+                        (persistem as alterações)
+                    </td>
+                    <td>
+                        ✅ Trouxe <strong>NOVO ATESTADO MÉDICO</strong> emitido <strong>APÓS</strong> a data do indeferimento do INSS
+                    </td>
+                    <td>
+                        <span class="inapto">INAPTO</span><br>
+                        <strong>Justificativa:</strong> Colaborador encontra-se de atestado médico!
+                    </td>
+                </tr>
+
+                <!-- SITUAÇÃO 4: INCONCLUSIVO por motivo leve -->
+                <tr>
+                    <td>
+                        <strong>Ficha Clínica: INCONCLUSIVO</strong><br>
+                        Por motivo <strong>NÃO GRAVE e NÃO RELACIONADO</strong> ao afastamento do INSS inicial
+                    </td>
+                    <td>
+                        <strong>Exemplos de motivos leves:</strong><br>
+                        • Dor lombar (não relacionada ao afastamento inicial)<br>
+                        • Náuseas, vômitos<br>
+                        • Sintomas gripais<br>
+                        • Qualquer outro sintoma leve (NÃO incapacitante)
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span><br>
+                        Liberar normalmente
+                    </td>
+                </tr>
+
+                <!-- SITUAÇÃO 5: INCONCLUSIVO por alteração em exame -->
+                <tr>
+                    <td>
+                        <strong>Ficha Clínica: INCONCLUSIVO</strong><br>
+                        Por <strong>ALTERAÇÃO EM EXAME</strong> identificado
+                    </td>
+                    <td>
+                        <strong>Exemplos:</strong><br>
+                        • Pressão arterial elevada<br>
+                        • Audiometria alterada<br>
+                        • Glicemia alterada<br>
+                        • Qualquer outro exame alterado
+                    </td>
+                    <td>
+                        <strong>⚠️ SEGUIR ANÁLISE DE EXAMES</strong><br>
+                        <a href="#" onclick="showPage('page-menu-exames')" style="display: inline-block; background: #007bff; color: #fff; padding: 8px 15px; text-decoration: none; border-radius: 5px; margin-top: 10px;">Ir para Análise de Exames →</a>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="alert-box danger" style="margin-top: 30px;">
+                <strong>⚠️ REGRA IMPORTANTE:</strong><br>
+                Se o colaborador apresentar <strong>NOVO ATESTADO MÉDICO emitido APÓS o indeferimento do INSS</strong>, ele está <span class="inapto">INAPTO</span> independentemente de outros fatores!
+            </div>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="showPage('page-home')" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+         <!-- ANAMNESE -->
+        <div id="page-anamnese" class="page">
+            <h2>🧠 Anamnese Clínica e Teste de Romberg</h2>
+            
+            <h3>Anamnese Clínica</h3>
+            <div class="alert-box info">
+                <strong>💡 Importante:</strong> Histórico de tontura, convulsão, perda de consciência, doença cardíaca ou neurológica
+            </div>
+            
+            <table class="criteria-table">
+                <tr>
+                    <th>Tipo de Exame</th>
+                    <th>Situação</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><strong>ADMISSIONAL</strong></td>
+                    <td>Histórico de tontura, convulsão, perda de consciência, doença cardíaca ou neurológica</td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até liberação do médico assistente<br>
+                        <strong>Solicitar:</strong> Relatório médico elaborado pelo médico assistente atestando aptidão para o trabalho
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>PERIÓDICO</strong></td>
+                    <td><strong>Sintoma NOVO</strong> (não constava em ficha clínica anterior)</td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até liberação do médico assistente<br>
+                        <strong>Solicitar:</strong> Relatório médico elaborado pelo médico assistente atestando aptidão para o trabalho
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>PERIÓDICO</strong></td>
+                    <td><strong>Sintoma ANTIGO</strong> em acompanhamento com médico (documentado em ficha anterior)</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório para manter acompanhamento<br>
+                        <small>Orientar continuidade do tratamento e acompanhamento médico regular</small>
+                    </td>
+                </tr>
+            </table>
+
+            <h3>Teste de Romberg</h3>
+            <table class="criteria-table">
+                <tr>
+                    <th>Resultado do Teste</th>
+                    <th>Observação</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><strong>Romberg POSITIVO</strong></td>
+                    <td>O colaborador oscila ou cai ao fechar os olhos</td>
+                    <td>
+                        <span class="inapto">INAPTO</span> + Encaminhamento para o médico assistente<br>
+                        <small>Indica déficit de equilíbrio. Encaminhar para neurologista/otorrinolaringologista</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Romberg NEGATIVO</strong></td>
+                    <td>O colaborador mantém equilíbrio ao fechar os olhos</td>
+                    <td>
+                        <span class="apto">APTO</span><br>
+                        <small>Teste normal, sem alterações de equilíbrio</small>
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- ACUIDADE VISUAL -->
+        <div id="page-acuidade" class="page">
+            <h2>👁️ Acuidade Visual - Critérios de Decisão</h2>
+            <table class="criteria-table">
+                <tr><th>Situação</th><th>Condição</th><th>Decisão e Ação</th></tr>
+                <tr><td><strong>MOTORISTA</strong></td><td>Acuidade visual alterada <strong>SEM CORREÇÃO</strong> (não usa óculos)</td><td><span class="inapto">INAPTO</span> + Encaminhar para Oftalmologista</td></tr>
+                <tr><td><strong>MOTORISTA</strong></td><td>Acuidade visual alterada <strong>COM CORREÇÃO</strong> (mesmo de óculos está alterada)</td><td><span class="inapto">INAPTO</span> + Encaminhar para Oftalmologista</td></tr>
+                <tr><td><strong>NÃO MOTORISTA</strong></td><td>Qualquer alteração de acuidade visual</td><td><span class="apto">APTO</span> + Relatório atestando alteração + Encaminhamento</td></tr>
+                <tr><td><strong>TODOS</strong></td><td>Alterações <strong>GRAVES</strong> (glaucoma, retinopatia, etc.)</td><td><span class="inapto">INAPTO</span> + Encaminhar para Oftalmologista</td></tr>
+            </table>
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- EEG -->
+        <div id="page-eeg" class="page">
+            <h2>🧠 Eletroencefalograma (EEG) - Critérios de Decisão</h2>
+            <table class="criteria-table">
+                <tr><th>Resultado do Laudo</th><th>Decisão e Ação</th></tr>
+                <tr><td>Laudo com <strong>atividade epileptiforme</strong> ou outras alterações de risco</td><td><span class="inapto">INAPTO</span> + Solicitar laudo do Neurologista</td></tr>
+                <tr><td>Laudo <strong>sem alterações de gravidade</strong></td><td><span class="apto">APTO</span> + Relatório + Encaminhamento para neurologista</td></tr>
+            </table>
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- ESPIROMETRIA -->
+        <div id="page-espirometria" class="page">
+            <h2>🫁 Espirometria - Critérios de Decisão</h2>
+            
+            <table class="criteria-table">
+                <tr>
+                    <th>Situação</th>
+                    <th>Condição</th>
+                    <th>Ação Recomendada</th>
+                </tr>
+                <tr>
+                    <td><strong>Distúrbio ventilatório GRAVE ou MODERADAMENTE GRAVE em jovem</strong></td>
+                    <td>SEM documentação prévia de alteração, asma ou doença pulmonar na ficha clínica</td>
+                    <td>
+                        <span class="value-highlight">SOLICITAR REPETIÇÃO DO EXAME</span><br>
+                        <small>Justificativa: Resultado incompatível com idade e quadro clínico</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Distúrbio ventilatório GRAVE ou MODERADAMENTE GRAVE em jovem</strong></td>
+                    <td>COM documentação em ficha clínica de alteração prévia, asma ou doença pulmonar</td>
+                    <td>
+                        <span class="apto">APTO</span> + Elaborar relatório + Encaminhar para pneumologista<br>
+                        <small>Observação: Documentar a alteração inicial no prontuário</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Distúrbio ventilatório confirmado após repetição</strong></td>
+                    <td>Alteração confirmada em novo exame</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório + Encaminhamento para pneumologista<br>
+                        <small>Seguir acompanhamento com especialista</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Alteração LEVE ou MODERADA sem gravidade</strong></td>
+                    <td>Paciente assintomático, sem comorbidades respiratórias</td>
+                    <td>
+                        <span class="apto">APTO</span> com orientação de acompanhamento periódico<br>
+                        <small>Reforçar uso de EPIs quando aplicável</small>
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- GLICEMIA -->
+        <div id="page-glicemia" class="page">
+            <h2>🩸 Glicemia - Critérios de Decisão</h2>
+            
+            <div class="alert-box danger">
+                <strong>⚠️ ATENÇÃO:</strong> Glicemia ≥ 250 mg/dL = <span class="inapto">INAPTO</span> até laudo do especialista!
+            </div>
+
+            <table class="criteria-table">
+                <tr>
+                    <th>Valor da Glicemia</th>
+                    <th>Condição</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">48-60 mg/dL</span></td>
+                    <td>Colaborador em geral</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório Médico + Acompanhamento pela empresa<br>
+                        <small>Orientar alimentação regular, lanches entre refeições e monitoramento periódico</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">< 48 mg/dL</span></td>
+                    <td>Colaborador é <strong>MOTORISTA OU TRABALHA EM ALTURA</strong></td>
+                    <td>
+                        <span class="inapto">INAPTO</span> + Solicitar laudo do médico assistente (Clínico ou Endocrinologista)<br>
+                        <strong>Se o médico liberar:</strong> <span class="apto">APTO</span><br>
+                        <strong>Se o médico NÃO liberar:</strong> <span class="inapto">INAPTO</span><br>
+                        <small>Risco de hipoglicemia durante condução de veículos ou trabalho em altura</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">150-180 mg/dL</span></td>
+                    <td>SEM confirmação de jejum adequado (8-12h)</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório mencionando possibilidade de jejum inadequado<br>
+                        <small>Orientar acompanhamento médico</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">181-249 mg/dL</span></td>
+                    <td>Valores significativamente elevados</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório + Encaminhamento para clínico/endócrino<br>
+                        <small>Monitoramento dos níveis glicêmicos necessário</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">≥ 250 mg/dL</span></td>
+                    <td>Risco de cetoacidose ou estado hiperosmolar</td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até avaliação e laudo de especialista<br>
+                        <strong>Ação Imediata:</strong> NÃO liberar ASO. Elaborar relatório de INAPTIDÃO temporária e encaminhar para avaliação médica de urgência.
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- AUDIOMETRIA -->
+        <div id="page-audiometria" class="page">
+            <h2>👂 Audiometria - Critérios de Decisão</h2>
+            
+            <div class="alert-box info">
+                <strong>💡 Regra Fundamental:</strong> A conduta depende do TIPO DE EXAME (Admissional vs Periódico)
+            </div>
+
+            <table class="criteria-table">
+                <tr>
+                    <th>Tipo de Exame</th>
+                    <th>Situação</th>
+                    <th>Ação Recomendada</th>
+                </tr>
+                <tr>
+                    <td><strong>ADMISSIONAL</strong></td>
+                    <td>Qualquer alteração detectada <strong>SUGESTIVA DE PAIR</strong> e ficha clínica considerando APTO</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório + APTIDÃO<br>
+                        <small>Justificativa: Alteração pré-existente, não relacionada ao trabalho atual</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>PERIÓDICO</strong></td>
+                    <td>Qualquer alteração detectada <strong>SUGESTIVA DE PAIR</strong> e ficha clínica considerando APTO</td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório para a empresa com orientações de cuidados com o colaborador<br>
+                        <small>Conforme normas de PCMSO e NR7. Necessita de comparação com exame admissional para definir nexo causal.</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>PERIÓDICO</strong></td>
+                    <td>Qualquer alteração detectada <strong>NÃO SUGESTIVA DE PAIR</strong> e ficha clínica considerando APTO</td>
+                    <td>
+                        <span class="apto">APTO</span> SEM relatório<br>
+                        <small>Apenas documentar em prontuário</small>
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- PRESSÃO -->
+        <div id="page-pressao" class="page">
+            <h2>💓 Pressão Arterial - Critérios de Decisão</h2>
+            
+            <div class="alert-box danger">
+                <strong>⚠️ CRISE HIPERTENSIVA:</strong> PA ≥ 200/120 mmHg = <span class="inapto">INAPTO</span> até laudo!
+            </div>
+
+            <table class="criteria-table">
+                <tr>
+                    <th>Valor da PA (mmHg)</th>
+                    <th>Classificação</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">< 140/90</span></td>
+                    <td>Normal / Estágio 1</td>
+                    <td>
+                        <span class="apto">APTO</span> - Sem necessidade de relatório<br>
+                        <small>Orientar acompanhamento ambulatorial se limítrofe</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">140-179 / 90-109</span></td>
+                    <td>Hipertensão Estágio 2</td>
+                    <td>
+                        <span class="apto">APTO</span> - Sem necessidade de relatório<br>
+                        <small>Orientar acompanhamento ambulatorial</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">180-199 / 110-119</span></td>
+                    <td>Hipertensão Estágio 3</td>
+                    <td>
+                        <span class="apto">APTO</span> + Elaborar relatório + Encaminhamento cardio/clínico<br>
+                        <small>Avaliar necessidade de INAPTO temporário</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="value-highlight">≥ 200 / ≥ 120</span></td>
+                    <td>Crise Hipertensiva</td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até liberação expressa do especialista<br>
+                        <strong>Risco cardiovascular elevado</strong>
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- ECG -->
+        <div id="page-ecg" class="page">
+            <h2>📈 Eletrocardiograma (ECG) - Critérios de Decisão</h2>
+            
+            <div class="alert-box info">
+                <strong>✅ ACHADOS BENIGNOS:</strong> BRD isolado e Alteração de repolarização inespecífica = <span class="apto">APTO</span> sem relatório
+            </div>
+
+            <table class="criteria-table">
+                <tr>
+                    <th>Tipo de Alteração</th>
+                    <th>Descrição</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><strong>Bloqueio de Ramo Direito (BRD) isolado</strong></td>
+                    <td>Sem outras alterações</td>
+                    <td>
+                        <span class="apto">APTO</span> sem necessidade de relatório<br>
+                        <small>BRD é muito comum na população geral, variante da normalidade</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Alteração de repolarização ventricular inespecífica</strong></td>
+                    <td>Sem sintomas ou outras alterações</td>
+                    <td>
+                        <span class="apto">APTO</span> sem necessidade de relatório<br>
+                        <small>Achado inespecífico, sem significado clínico isolado</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Alterações de ALTO RISCO (Malignidade)</strong></td>
+                    <td>
+                        Inclui:<br>
+                        • Fibrilação Atrial (FA)<br>
+                        • Flutter Atrial<br>
+                        • Taquicardia Ventricular<br>
+                        • Bloqueio de Ramo Esquerdo (BRE) novo<br>
+                        • Bloqueios AV de 2º grau (Mobitz II) ou 3º grau (BAVT)<br>
+                        • Sinais de isquemia aguda (Infarto)
+                    </td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até avaliação e laudo do Cardiologista<br>
+                        <strong>Ação Imediata:</strong> NÃO liberar ASO. Elaborar relatório de INAPTIDÃO temporária e encaminhar para cardiologista.
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- RAIO-X -->
+        <div id="page-raiox" class="page">
+            <h2>🩻 Raio-X de Tórax - Critérios de Decisão</h2>
+            
+            <div class="alert-box info">
+                <strong>📋 Regra Geral:</strong> Achados benignos ou crônicos = APTO. Achados agudos ou graves = Relatório + Encaminhamento
+            </div>
+
+            <table class="criteria-table">
+                <tr>
+                    <th>Tipo de Achado</th>
+                    <th>Descrição no Laudo</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><strong>Achados Benignos ou Crônicos</strong></td>
+                    <td>
+                        • Alterações degenerativas<br>
+                        • Calcificações<br>
+                        • Laudo sem achados significativos
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span> - Sem necessidade de relatório<br>
+                        <small>Achados sem impacto funcional ou que não representam doença ativa</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Achados que Exigem Atenção</strong></td>
+                    <td>
+                        • <strong>Derrame Pleural</strong><br>
+                        • <strong>Pneumonia</strong><br>
+                        • <strong>Consolidação</strong><br>
+                        • <strong>Massa ou Nódulo Pulmonar Suspeito</strong><br>
+                        • <strong>Pneumotórax</strong><br>
+                        • <strong>Sinais de Congestão Pulmonar</strong>
+                    </td>
+                    <td>
+                        Relatório Médico + Encaminhamento para especialista (Pneumologista/Clínico)<br>
+                        <small>A aptidão dependerá da avaliação do especialista. Pode ser necessário <span class="inapto">INAPTO</span> temporário.</small>
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- HEMOGRAMA -->
+        <div id="page-hemograma" class="page">
+            <h2>🧬 Hemograma - Anemia e Reticócitos</h2>
+            
+            <div class="alert-box danger">
+                <strong>🚨 ATENÇÃO FRENTISTAS:</strong> Reticócitos reduzidos em FRENTISTA = <span class="inapto">INAPTO</span> (risco de toxicidade por benzeno!)
+            </div>
+
+            <h3>Critérios para Anemia</h3>
+            <table class="criteria-table">
+                <tr>
+                    <th>Gravidade</th>
+                    <th>Hemoglobina (Hb)</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><strong>Anemia Leve</strong></td>
+                    <td>
+                        Homens: <span class="value-highlight">11.0 - 12.9 g/dL</span><br>
+                        Mulheres: <span class="value-highlight">11.0 - 11.9 g/dL</span>
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span> - Sem necessidade de relatório<br>
+                        <small>Orientar o colaborador a procurar seu médico assistente para investigação</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Microcitose/Hipocromia</strong></td>
+                    <td>
+                        Hb normal, mas:<br>
+                        VCM <span class="value-highlight">< 80 fL</span> e/ou<br>
+                        HCM <span class="value-highlight">< 27 pg</span>
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório Médico + Encaminhamento<br>
+                        <small>Sugestivo de deficiência de ferro. Requer investigação, mas não impede o trabalho</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Anemia Moderada</strong></td>
+                    <td>
+                        <span class="value-highlight">8.0 - 10.9 g/dL</span> (ambos os sexos)
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span> + Relatório Médico + Encaminhamento Urgente<br>
+                        <small>Requer investigação e tratamento. A aptidão pode ser revista se houver sintomas</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Anemia Grave</strong></td>
+                    <td>
+                        <span class="value-highlight">< 8.0 g/dL</span> (ambos os sexos)
+                    </td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até avaliação e laudo de especialista<br>
+                        <strong>Risco de descompensação e necessidade de transfusão sanguínea</strong>
+                    </td>
+                </tr>
+            </table>
+
+            <h3>Critérios para Reticócitos</h3>
+            <table class="criteria-table">
+                <tr>
+                    <th>Situação</th>
+                    <th>Decisão e Ação</th>
+                </tr>
+                <tr>
+                    <td><strong>Reticócitos AUMENTADOS</strong> + Hb e demais índices normais</td>
+                    <td>
+                        <span class="apto">APTO</span> - Sem necessidade de relatório<br>
+                        <small>Indica que a medula óssea está respondendo bem, geralmente sem significado clínico isolado</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Reticócitos AUMENTADOS</strong> + Anemia</td>
+                    <td>
+                        Seguir o critério correspondente ao nível de Anemia (tabela acima)<br>
+                        <small>A conduta é definida pela gravidade da anemia</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Reticócitos REDUZIDOS</strong> em colaborador <strong>FRENTISTA</strong></td>
+                    <td>
+                        <span class="inapto">INAPTO</span> até avaliação e laudo de especialista<br>
+                        <strong>⚠️ URGENTE:</strong> Pode ser um sinal de toxicidade medular por benzeno. Risco ocupacional grave!
+                    </td>
+                </tr>
+            </table>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- FEZES -->
+        <div id="page-fezes" class="page">
+            <h2>💩 Exames de Fezes (EPF e Coprocultura)</h2>
+            
+            <div class="alert-box info">
+                <strong>📋 Importante:</strong> Estes exames são especialmente relevantes para <strong>manipuladores de alimentos</strong> e trabalhadores da área de saúde.
+            </div>
+
+            <h3>EPF (Exame Parasitológico de Fezes)</h3>
+            <table class="criteria-table">
+                <tr><th>Resultado</th><th>Parasitas Encontrados</th><th>Decisão e Ação</th></tr>
+                <tr>
+                    <td><strong>POSITIVO para PATÓGENOS</strong></td>
+                    <td>
+                        • Giardia duodenalis (lamblia)<br>
+                        • Entamoeba histolytica<br>
+                        • Ascaris lumbricoides<br>
+                        • Trichuris trichiura<br>
+                        • Ancilostomídeos<br>
+                        • Strongyloides stercoralis<br>
+                        • Taenia spp.<br>
+                        • Hymenolepis nana<br>
+                        • Balantidium coli
+                    </td>
+                    <td>
+                        <span class="inapto">INAPTO</span> temporário + Relatório<br>
+                        <strong>Ação:</strong> Encaminhar para tratamento médico. Após tratamento e novo exame negativo → <span class="apto">APTO</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>POSITIVO apenas para COMENSAIS</strong></td>
+                    <td>
+                        • Entamoeba coli<br>
+                        • Endolimax nana<br>
+                        • Iodamoeba bütschlii<br>
+                        • Chilomastix mesnili<br>
+                        • Trichomonas hominis
+                    </td>
+                    <td>
+                        <span class="apto">APTO</span> sem necessidade de relatório<br>
+                        <small>Comensais não causam doença e não requerem tratamento</small>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>NEGATIVO</strong></td>
+                    <td>Nenhum parasita detectado</td>
+                    <td><span class="apto">APTO</span> sem necessidade de relatório</td>
+                </tr>
+            </table>
+
+            <h3>Coprocultura (Cultura de Fezes)</h3>
+            <table class="criteria-table">
+                <tr><th>Resultado</th><th>Bactérias Encontradas</th><th>Decisão e Ação</th></tr>
+                <tr>
+                    <td><strong>POSITIVO para PATÓGENOS</strong></td>
+                    <td>
+                        • Salmonella spp.<br>
+                        • Shigella spp.<br>
+                        • Outras bactérias patogênicas
+                    </td>
+                    <td>
+                        <span class="inapto">INAPTO</span> temporário + Relatório<br>
+                        <strong>Ação:</strong> Encaminhar para tratamento médico com antibiótico. Após tratamento e novo exame negativo → <span class="apto">APTO</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>NEGATIVO</strong></td>
+                    <td>Nenhuma bactéria patogênica detectada</td>
+                    <td><span class="apto">APTO</span> sem necessidade de relatório</td>
+                </tr>
+            </table>
+
+            <div class="alert-box danger">
+                <strong>⚠️ ATENÇÃO MANIPULADORES DE ALIMENTOS:</strong><br>
+                Qualquer resultado POSITIVO para patógenos (EPF ou Coprocultura) = <span class="inapto">INAPTO</span> temporário até tratamento e novo exame negativo.<br>
+                <strong>Justificativa:</strong> Risco de contaminação de alimentos e transmissão de doenças.
+            </div>
+
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- REFERÊNCIA RÁPIDA -->
+        <div id="page-referencia" class="page">
+            <h2>📊 Tabela de Referência Rápida</h2>
+            <h3>Glicemia</h3>
+            <table class="criteria-table">
+                <tr><th>Valor</th><th>Decisão</th></tr>
+                <tr><td><60 (Motorista)</td><td><span class="inapto">INAPTO</span></td></tr>
+                <tr><td>≥250</td><td><span class="inapto">INAPTO</span></td></tr>
+            </table>
+            <h3>Hemoglobina</h3>
+            <table class="criteria-table">
+                <tr><th>Valor</th><th>Decisão</th></tr>
+                <tr><td><8.0 g/dL</td><td><span class="inapto">INAPTO</span></td></tr>
+                <tr><td>8.0-10.9</td><td><span class="apto">APTO</span> + Relatório</td></tr>
+            </table>
+            <h3>Pressão Arterial</h3>
+            <table class="criteria-table">
+                <tr><th>Valor</th><th>Decisão</th></tr>
+                <tr><td>≥200/120</td><td><span class="inapto">INAPTO</span></td></tr>
+                <tr><td>180-199/110-119</td><td><span class="apto">APTO</span> + Relatório</td></tr>
+            </table>
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+        <!-- GLOSSÁRIO -->
+        <div id="page-glossario" class="page">
+            <h2>📖 Glossário de Termos Médicos</h2>
+            <table class="criteria-table">
+                <tr><th>Termo</th><th>Significado</th><th>Ação</th></tr>
+                <tr><td>BRD</td><td>Bloqueio de Ramo Direito (benigno)</td><td><span class="apto">APTO</span></td></tr>
+                <tr><td>BRE</td><td>Bloqueio de Ramo Esquerdo</td><td><span class="inapto">INAPTO</span></td></tr>
+                <tr><td>BAVT</td><td>Bloqueio AV Total</td><td><span class="inapto">INAPTO</span></td></tr>
+                <tr><td>FA</td><td>Fibrilação Atrial</td><td><span class="inapto">INAPTO</span></td></tr>
+                <tr><td>PAIR</td><td>Perda Auditiva por Ruído</td><td>Relatório</td></tr>
+                <tr><td>VCM</td><td>Volume das hemácias</td><td>Se <80: Relatório</td></tr>
+                <tr><td>HCM</td><td>Hemoglobina nas hemácias</td><td>Se <27: Relatório</td></tr>
+            </table>
+            <div class="alert-box danger"><strong>⚠️ REGRA DE OURO:</strong> Em caso de dúvida, SEMPRE consulte o Dr. André Rodrigues. NUNCA libere um ASO sem certeza!</div>
+            <a href="#" class="nav-button" onclick="goBack()">← Voltar</a>
+            <a href="#" class="nav-button" onclick="goHome()" style="background: #28a745; margin-left: 10px;">🏠 Menu Inicial</a>
+        </div>
+
+    </div>
+    <footer class="footer">
+        <p><strong>JJ RIO Medicina do Trabalho</strong></p>
+        <p><strong>Elaborado por:</strong> Dr. André Rodrigues - CRM: 5201261541 / RJ</p>
+        <p>Versão 3.0 - Novembro/2025</p>
+        <p>&copy; 2025. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        // Histórico de navegação
+        let pageHistory = ['page-home'];
+        
+        function showPage(pageId) {
+            // Adicionar página ao histórico
+            pageHistory.push(pageId);
+            
+            // Remover classe active de todas as páginas
+            document.querySelectorAll('.page').forEach(page => { 
+                page.classList.remove('active'); 
+            });
+            
+            // Adicionar classe active na página atual
+            document.getElementById(pageId).classList.add('active');
+            
+            // Rolar para o topo
+            window.scrollTo(0, 0);
+        }
+        
+        function goBack() {
+            // Remover página atual do histórico
+            if (pageHistory.length > 1) {
+                pageHistory.pop();
+                
+                // Pegar página anterior
+                const previousPage = pageHistory[pageHistory.length - 1];
+                
+                // Remover classe active de todas as páginas
+                document.querySelectorAll('.page').forEach(page => { 
+                    page.classList.remove('active'); 
+                });
+                
+                // Adicionar classe active na página anterior
+                document.getElementById(previousPage).classList.add('active');
+                
+                // Rolar para o topo
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        function goHome() {
+            // Resetar histórico
+            pageHistory = ['page-home'];
+            
+            // Remover classe active de todas as páginas
+            document.querySelectorAll('.page').forEach(page => { 
+                page.classList.remove('active'); 
+            });
+            
+            // Adicionar classe active na página home
+            document.getElementById('page-home').classList.add('active');
+            
+            // Rolar para o topo
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
